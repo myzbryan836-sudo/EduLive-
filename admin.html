@@ -1,0 +1,9 @@
+<h2>Admin</h2>
+<ul id="users"></ul>
+<script>
+fetch("/admin/users").then(r=>r.json()).then(data=>{
+ data.forEach(u=>{
+  document.getElementById("users").innerHTML += `<li>${u.email}</li>`;
+ });
+});
+</script>
