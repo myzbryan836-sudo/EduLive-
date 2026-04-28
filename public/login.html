@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Connexion • EduLive</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Connexion</h1>
+        <p class="muted"><a href="/index.html">Retour</a></p>
+      </header>
+
+      <section class="card">
+        <label class="label" for="email">Email</label>
+        <input id="email" type="email" placeholder="vous@exemple.com" autocomplete="email" />
+
+        <label class="label" for="password">Mot de passe</label>
+        <input id="password" type="password" placeholder="••••••••" autocomplete="current-password" />
+
+        <div class="row">
+          <button class="button" type="button" onclick="login()">Se connecter</button>
+          <a class="button secondary" href="/register.html">Créer un compte</a>
+        </div>
+
+        <p id="error" class="error" hidden></p>
+      </section>
+    </main>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

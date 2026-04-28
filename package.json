@@ -2,11 +2,32 @@
   "name": "edulive",
   "version": "1.0.0",
   "main": "server.js",
-  "scripts": { "start": "node server.js" },
+  "scripts": {
+    "start": "node server.js"
+  },
   "dependencies": {
-    "bcrypt": "^5.1.0",
+    "@mapbox/node-pre-gyp": "^2.0.3",
+    "bcrypt": "^6.0.0",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^16.6.1",
     "express": "^4.18.2",
-    "mongoose": "^8.0.0",
-    "socket.io": "^4.7.0"
-  }
+    "express-session": "^1.18.2",
+    "mongoose": "^8.23.1",
+    "socket.io": "^4.7.0",
+    "tar": "^7.5.13"
+  },
+  "description": "Mini application web (Node.js) avec :\r - Auth (inscription / connexion) via **sessions cookie**\r - Base utilisateurs via **MongoDB / Mongoose**\r - Salle temps-réel via **Socket.IO** + **WebRTC** (mesh simple)\r - Page **admin** protégée",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/myzbryan836-sudo/EduLive-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/myzbryan836-sudo/EduLive-/issues"
+  },
+  "homepage": "https://github.com/myzbryan836-sudo/EduLive-#readme",
+  "devDependencies": {}
 }
