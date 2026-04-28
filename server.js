@@ -2,10 +2,12 @@ const express = require("express");
 const http = require("http");
 const { Server } = require("socket.io");
 const mongoose = require("mongoose");
-const bcrypt = require("bcrypt");
+const bcrypt = require("bcryptjs");
 const User = require("./models/User");
 
-mongoose.connect("mongodb://127.0.0.1:27017/edulive");
+mongoose.connect("mongodb://127.0.0.1:27017/edulive")
+.then(() => console.log("MongoDB connecté"))
+.catch(err => console.log("Erreur MongoDB:", err));
 
 const app = express();
 const server = http.createServer(app);
@@ -48,4 +50,4 @@ io.on("connection", socket => {
   });
 });
 
-server.listen(3000, () => console.log("http://localhost:3000"));
+server.listen(3001, () => console.log("http://localhost:3001"));

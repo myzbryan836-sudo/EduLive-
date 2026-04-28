@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Salle • EduLive</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Salle</h1>
+        <div class="row">
+          <a class="button secondary" href="/index.html">Accueil</a>
+          <button class="button" type="button" onclick="logout()">Déconnexion</button>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="row">
+          <input id="room" placeholder="Nom de salle (ex: maths-3e)" />
+          <button class="button" type="button" onclick="joinRoom()">Rejoindre</button>
+          <button class="button secondary" type="button" onclick="leaveRoom()">Quitter</button>
+        </div>
+        <p id="status" class="muted"></p>
+        <p id="error" class="error" hidden></p>
+      </section>
+
+      <section class="grid">
+        <div class="card">
+          <h2 class="h2">Moi</h2>
+          <video id="localVideo" autoplay playsinline muted></video>
+        </div>
+        <div class="card">
+          <h2 class="h2">Participants</h2>
+          <div id="remoteVideos" class="videos"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/script.js"></script>
+  </body>
+</html>
