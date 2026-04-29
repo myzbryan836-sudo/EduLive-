@@ -30,5 +30,18 @@
     </main>
 
     <script src="/script.js"></script>
+    <script>
+      // Si déjà connecté, rediriger vers la salle
+      (async function() {
+        try {
+          const data = await jsonFetch("/api/auth/me");
+          if (data && data.user) {
+            window.location.href = data.user.role === "admin" ? "/admin.html" : "/classroom.html";
+          }
+        } catch (e) {
+          // reste sur la page de login
+        }
+      })();
+    </script>
   </body>
 </html>

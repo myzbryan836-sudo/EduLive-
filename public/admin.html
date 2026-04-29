@@ -25,6 +25,19 @@
 
     <script src="/script.js"></script>
     <script>
+      // Vérification de l'authentification au chargement
+      (async function() {
+        try {
+          const data = await jsonFetch("/api/auth/me");
+          if (!data || !data.user) {
+            window.location.href = "/login.html";
+          } else if (data.user.role !== "admin") {
+            window.location.href = "/classroom.html";
+          }
+        } catch (e) {
+          window.location.href = "/login.html";
+        }
+      })();
       loadAdminUsers();
     </script>
   </body>

@@ -2,10 +2,22 @@ const express = require("express");
 const http = require("http");
 const { Server } = require("socket.io");
 const mongoose = require("mongoose");
-const bcrypt = require("bcrypt");
-const User = require("./models/User");
+const bcrypt = require("bcryptjs");
+const path = require("path");
+const session = require("express-session");
+require("dotenv").config();
 
-mongoose.connect("mongodb://127.0.0.1:27017/edulive");
+const User = require("./models/User");
+const authRoutes = require("./routes/auth");
+const adminRoutes = require("./routes/admin");
+
+const PORT = Number(process.env.PORT || 3000);
+const MONGODB_URI = process.env.MONGODB_URI;
+const SESSION_SECRET = process.env.SESSION_SECRET || "dev_secret";
+
+mongoose.connect(MONGODB_URI)
+  .then(() => console.log("MongoDB connecté"))
+  .catch(err => console.log("Erreur MongoDB:", err));
 
 const app = express();
 const server = http.createServer(app);

@@ -40,5 +40,18 @@
 
     <script src="/socket.io/socket.io.js"></script>
     <script src="/script.js"></script>
+    <script>
+      // Vérification de l'authentification au chargement
+      (async function() {
+        try {
+          const data = await jsonFetch("/api/auth/me");
+          if (!data || !data.user) {
+            window.location.href = "/login.html";
+          }
+        } catch (e) {
+          window.location.href = "/login.html";
+        }
+      })();
+    </script>
   </body>
 </html>
